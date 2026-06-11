@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🐍 贪吃蛇</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="game-container">
+    <!-- 头部：分数信息 -->
+    <header class="game-header">
+      <h1>🐍 贪吃蛇</h1>
+      <div class="score-board">
+        <div class="score-item">
+          <span class="score-label">当前分数</span>
+          <span class="score-value" id="currentScore">0</span>
+        </div>
+        <div class="score-item">
+          <span class="score-label">最高分</span>
+          <span class="score-value" id="highScore">0</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- 游戏画布 -->
+    <div class="canvas-wrapper">
+      <canvas id="gameCanvas" width="420" height="420"></canvas>
+      <!-- 游戏结束遮罩 -->
+      <div class="game-over-overlay hidden" id="gameOverOverlay">
+        <div class="game-over-content">
+          <h2>游戏结束</h2>
+          <p class="final-score">得分：<span id="finalScore">0</span></p>
+          <p class="new-high hidden" id="newHighScore">🎉 新纪录！</p>
+          <button class="btn btn-restart" id="restartBtn">再来一局</button>
+        </div>
+      </div>
+      <!-- 开始提示 -->
+      <div class="start-hint" id="startHint">
+        <p>按 <kbd>空格</kbd> 或点击屏幕开始游戏</p>
+        <p class="hint-mobile">移动端：滑动屏幕控制方向</p>
+      </div>
+    </div>
+
+    <!-- 控制按钮 -->
+    <div class="controls">
+      <button class="btn btn-start" id="startBtn">开始游戏</button>
+      <button class="btn btn-pause hidden" id="pauseBtn">暂停</button>
+      <button class="btn btn-reset" id="resetBtn">重新开始</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
